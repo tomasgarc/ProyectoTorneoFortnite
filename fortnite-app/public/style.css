@@ -1,0 +1,33 @@
+body {
+  background-color: #1a1a2e;
+  color: #e0e0e0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.navbar {
+  border-bottom: 2px solid #f5a623;
+}
+
+.table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.btn-warning {
+  background-color: #f5a623;
+  border: none;
+  color: #1a1a2e;
+}
+
+.form-control, .form-select {
+  background-color: #2a2a4a;
+  border: 1px solid #444;
+  color: #fff;
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: #2a2a4a;
+  color: #fff;
+  border-color: #f5a623;
+  box-shadow: 0 0 0 0.2rem rgba(245,166,35,0.25);
+}

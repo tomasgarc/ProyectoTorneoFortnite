@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Equipo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-dark px-4">
+    <a href="/teams" class="navbar-brand fw-bold">🎮 Fortnite Team Manager</a>
+  </nav>
+
+  <div class="container mt-4" style="max-width: 500px">
+    <h2 class="mb-4">Editar equipo</h2>
+    <form action="/teams/<%= team.id %>/edit" method="POST">
+      <div class="mb-3">
+        <label class="form-label">Nombre del equipo</label>
+        <input type="text" name="nombre" class="form-control" value="<%= team.nombre %>" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">URL del logo</label>
+        <input type="text" name="logo_url" class="form-control" value="<%= team.logo_url %>" placeholder="https://...">
+      </div>
+      <button type="submit" class="btn btn-warning fw-bold w-100">Guardar Cambios</button>
+      <a href="/teams" class="btn btn-secondary w-100 mt-2">Cancelar</a>
+    </form>
+  </div>
+</body>
+</html>

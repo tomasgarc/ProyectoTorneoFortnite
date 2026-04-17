@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Jugadores - <%= team.nombre %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-dark px-4">
+    <a href="/teams" class="navbar-brand fw-bold">🎮 Fortnite Team Manager</a>
+  </nav>
+
+  <div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2>Jugadores de <span class="text-warning"><%= team.nombre %></span></h2>
+      <a href="/teams/<%= team.id %>/players/create" class="btn btn-warning fw-bold">+ Fichar Jugador</a>
+    </div>
+
+    <% if (players.length === 0) { %>
+      <div class="alert alert-secondary">Este equipo no tiene jugadores aún.</div>
+    <% } else { %>
+    <table class="table table-dark table-hover">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nickname</th>
+          <th>Puntos</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% players.forEach((p, i) => { %>
+        <tr>
+          <td><%= i + 1 %></td>
+          <td>🎯 <%= p.nickname %></td>
+          <td><span class="badge bg-warning text-dark"><%= p.puntos %> pts</span></td>
+          <td>
+            <a href="/teams/<%= team.id %>/players/<%= p.id %>/edit" class="btn btn-sm btn-outline-warning">
+               Editar
+            </a>
+            <form action="/teams/<%= team.id %>/players/<%= p.id %>/delete" method="POST" class="d-inline">
+              <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Seguro que deseas eliminar a este jugador?')">
+                 Eliminar
+              </button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <% } %>
+
+    <a href="/teams" class="btn btn-secondary mt-2">← Volver a equipos</a>
+  </div>
+</body>
+</html>

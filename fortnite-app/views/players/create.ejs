@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Fichar Jugador</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-dark px-4">
+    <a href="/teams" class="navbar-brand fw-bold">🎮 Fortnite Team Manager</a>
+  </nav>
+
+  <div class="container mt-4" style="max-width: 500px">
+    <h2 class="mb-4">Fichar nuevo jugador</h2>
+    <form action="/teams/<%= equipo_id %>/players" method="POST">
+      <div class="mb-3">
+        <label class="form-label">Nickname</label>
+        <input type="text" name="nickname" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Puntos</label>
+        <input type="number" name="puntos" class="form-control" value="0" min="0" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Equipo</label>
+        <select name="equipo_id" class="form-select" required>
+          <% teams.forEach(team => { %>
+            <option value="<%= team.id %>" <%= team.id == equipo_id ? 'selected' : '' %>>
+              <%= team.nombre %>
+            </option>
+          <% }) %>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-warning fw-bold w-100">Fichar</button>
+      <a href="/teams/<%= equipo_id %>/players" class="btn btn-secondary w-100 mt-2">Cancelar</a>
+    </form>
+  </div>
+</body>
+</html>
